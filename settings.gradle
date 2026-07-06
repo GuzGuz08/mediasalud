@@ -1,0 +1,5 @@
+rootProject.name = 'medisalud'
+
+include 'domain'
+include 'application'
+include 'infrastructure'

@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.gestioncitas'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Dependencia en el módulo domain
+    implementation project(':domain')
+    
+    // Spring Boot Starter (para @Service, @Component, etc.)
+    implementation 'org.springframework.boot:spring-boot-starter:3.5.16'
+    
+    // Validación de Jakarta (para DTOs)
+    implementation 'jakarta.validation:jakarta.validation-api:3.0.2'
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.1.Final'
+    
+    // Testing
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'org.mockito:mockito-core:5.11.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.11.0'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test:3.5.16'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
